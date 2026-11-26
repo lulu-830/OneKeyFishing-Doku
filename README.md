@@ -1,21 +1,23 @@
 # FishLogger – Dokumentation
 
-Dokumentation zu einem kleinen **Test-Addon für WoW Forever**, das herausfinden soll, ob der Client beim Angeln ein **auslesbares Signal für „Fisch hat angebissen“** liefert. Nur Beschreibung, kein Quellcode.
+**Kleines Test-Addon für WoW Forever**, das herausfinden soll, ob der Client beim Angeln ein **auslesbares Signal für „Fisch hat angebissen“** liefert. Es schreibt Ereignisse mit Zeitstempel in den Chat.
 
-## Ausgangsfrage
+> Nur Dokumentation, kein Quellcode.
 
-Ein Addon kann eigene Sounds abspielen, aber nicht auf Sounds hören. Gesucht war deshalb ein anderes Signal, um beim Biss einen eigenen Alarmton auszulösen.
+![Testablauf](bilder/testablauf.png)
 
-## Was der Logger tut
+## Inhalt
 
-Er schreibt während des Angelns Ereignisse mit Zeitstempel in den Chat:
+| Seite | Thema |
+|---|---|
+| [docs/hintergrund.md](docs/hintergrund.md) | Ausgangsfrage und Überlegungen |
+| [docs/befehle.md](docs/befehle.md) | Befehle und Modi |
+| [docs/testanleitung.md](docs/testanleitung.md) | Wie man den Test durchführt und auswertet |
+| [docs/grenzen.md](docs/grenzen.md) | Status, Grenzen, was das Addon bewusst nicht tut |
 
-- Beginn und Ende des Kanalisierens (Angeln)
-- Spell-Ereignisse, Loot-Ereignisse, System- und Skill-Meldungen
-- Änderungen von Cursor und Mouseover, Interaktionshinweisen und Fehlermeldungen
-- Zusätzlich fragt er alle 0,1 Sekunden Kanal-Status und Tooltip-Text ab und meldet jede Änderung
+## Kurzfassung
 
-Der Entdeckungsmodus registriert **alle** Ereignisse, filtert aber bekannte Störer wie Kampflog, Auren, Lebenspunkte und Chat heraus.
+Ein Addon kann eigene Sounds abspielen, aber nicht auf Sounds hören. Gesucht war deshalb ein anderes Signal, an dem sich der Biss erkennen lässt, um dann einen **eigenen Alarmton** auszulösen. Der Logger sammelt dafür alles, was der Client beim Angeln meldet.
 
 ## Befehle
 
@@ -24,19 +26,3 @@ Der Entdeckungsmodus registriert **alle** Ereignisse, filtert aber bekannte Stö
 | `/fishlog` | Logger ein oder aus |
 | `/fishlog all` | Entdeckungsmodus ein oder aus |
 | `/fishlog sound` | Testton abspielen |
-
-## Vorgehen beim Test
-
-1. Zum Angelplatz gehen, `/fishlog all` eingeben.
-2. Angel auswerfen und auf den Biss warten, ohne sofort zu reagieren.
-3. Im Chat ablesen, was kurz vor dem Splash erscheint.
-
-Wenn ein eindeutiges Signal auftaucht, kann darauf ein eigener Alarmton aufgebaut werden. Falls nicht, bleibt die Alternative, Effektlautstärke hoch und Musik herunter zu stellen.
-
-## Bewusste Grenzen
-
-Das Addon **automatisiert nichts**. Auswerfen, Schwimmer anklicken und Einholen bleiben eigene Tastendrücke. Vollautomatisches Angeln wäre Botting und ist nicht Ziel dieses Projekts.
-
-## Status
-
-Geschrieben, aber **nicht im Spiel getestet**. Ereignisnamen können in der Forever-Beta abweichen.
