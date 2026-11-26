@@ -1,28 +1,34 @@
-# FishLogger – Dokumentation
+# One Key Fishing – Dokumentation
 
-**Kleines Test-Addon für WoW Forever**, das herausfinden soll, ob der Client beim Angeln ein **auslesbares Signal für „Fisch hat angebissen“** liefert. Es schreibt Ereignisse mit Zeitstempel in den Chat.
+**WoW-Addon für Angeln mit einer Taste**, gebaut für **WoW Forever** (Classic). Man wirft die Angel aus und drückt dann immer wieder dieselbe Taste. Eingeholt wird erst, **wenn der Biss zu hören ist**: Das Addon erkennt den Splash über den Audiopegel.
 
 > Nur Dokumentation, kein Quellcode.
 
-![Testablauf](bilder/testablauf.png)
+![Das Addon-Fenster im Spiel](bilder/fenster.png)
 
 ## Inhalt
 
 | Seite | Thema |
 |---|---|
-| [docs/hintergrund.md](docs/hintergrund.md) | Ausgangsfrage und Überlegungen |
-| [docs/befehle.md](docs/befehle.md) | Befehle und Modi |
-| [docs/testanleitung.md](docs/testanleitung.md) | Wie man den Test durchführt und auswertet |
-| [docs/grenzen.md](docs/grenzen.md) | Status, Grenzen, was das Addon bewusst nicht tut |
+| [docs/funktionsweise.md](docs/funktionsweise.md) | Das Ein-Tasten-Prinzip und die Splash-Erkennung |
+| [docs/installation.md](docs/installation.md) | Installation und Stereo Mix einrichten |
+| [docs/bedienung.md](docs/bedienung.md) | Fenster, Tasten, Befehle, Makro |
+| [docs/kalibrierung.md](docs/kalibrierung.md) | Kalibrierung und Profile je Angelplatz |
+| [docs/audio-und-musikmodus.md](docs/audio-und-musikmodus.md) | Angel-Sound, Musik-Modus, Windows-Einrichtung |
+| [docs/grenzen.md](docs/grenzen.md) | Status und Hinweise |
 
-## Kurzfassung
+## So funktioniert es
 
-Ein Addon kann eigene Sounds abspielen, aber nicht auf Sounds hören. Gesucht war deshalb ein anderes Signal, an dem sich der Biss erkennen lässt, um dann einen **eigenen Alarmton** auszulösen. Der Logger sammelt dafür alles, was der Client beim Angeln meldet.
+![Drei Zustände](bilder/zustaende.png)
 
-## Befehle
+Eine Taste (Standard: die mittlere Maustaste) macht je nach Lage etwas anderes:
 
-| Befehl | Wirkung |
-|---|---|
-| `/fishlog` | Logger ein oder aus |
-| `/fishlog all` | Entdeckungsmodus ein oder aus |
-| `/fishlog sound` | Testton abspielen |
+- **Leerlauf:** Die Taste wirft die Angel aus. Hat die Angel keinen Köder, wird zuerst einer aufgetragen.
+- **Warten:** Der Schwimmer ist draußen, es gab noch keinen Biss. Die Taste tut nichts, man kann ruhig weiterdrücken.
+- **Splash:** Der Biss ist zu hören. Jetzt holt die Taste den Fisch ein.
+
+Jede dieser Aktionen passiert erst auf einen echten Tastendruck. Das Addon drückt nichts von selbst, es schaltet nur um, was die Taste gerade tut.
+
+## Befehl
+
+`/okf` öffnet das Fenster. Alle Schritte stehen dort.

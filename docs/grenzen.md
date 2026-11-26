@@ -1,9 +1,12 @@
-# Status und Grenzen
+# Status und Hinweise
 
-- Das Addon ist geschrieben, aber **nicht im Spiel getestet**. Ereignisnamen können in der Forever-Beta abweichen.
-- Der Entdeckungsmodus erzeugt viele Chatzeilen. Er ist nur zum Testen gedacht.
-- Es wurde noch kein verlässliches Biss-Signal gefunden oder bestätigt.
+- Das Addon arbeitet im **sicheren Tasten-Modell** von WoW: Jede Aktion braucht einen echten Tastendruck, und im Kampf wird die Umstellung aufgeschoben. Es sendet keine Eingaben von selbst.
+- Die Erkennung hängt davon ab, dass **Stereo Mix** als Voicechat-Mikrofon läuft und der Spielklang hörbar ist. Ohne Ton kein Signal.
+- Nebengeräusche auf denselben Lautsprechern (Browser, Musik) können einen Biss vortäuschen. Dafür gibt es den Musik-Modus.
+- Nach jeder Änderung am Spielklang oder am Angelplatz **neu kalibrieren**.
+- Das Hilfsskript `WindowsAudioSetup.cmd` ist auf bestimmte Gerätenamen eingestellt und muss auf anderen Rechnern angepasst werden.
+- Nicht jede Funktion ist auf jedem Client getestet. Einzelne Audio-APIs können in der Forever-Beta abweichen.
 
-## Bewusste Grenze
+## Hinweis
 
-Das Addon **automatisiert nichts**. Auswerfen, Schwimmer anklicken und Einholen bleiben eigene Tastendrücke. Vollautomatisches Angeln wäre Botting und ist nicht Ziel dieses Projekts.
+Das Addon erleichtert das Angeln, ersetzt aber nicht den Tastendruck. Ob die Nutzung erlaubt ist, regeln die Bedingungen des Spiels.
